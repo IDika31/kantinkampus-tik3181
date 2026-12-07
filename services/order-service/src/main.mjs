@@ -1,0 +1,13 @@
+import { startTelemetry } from '../../../shared/telemetry.mjs';
+import { loadConfig } from '../../../shared/config.mjs';
+import { openDatabase } from '../../../shared/database.mjs';
+import { serve } from '../../../shared/server.mjs';
+import { createOrderApp } from './app.mjs';
+import { startPublisher } from './publisher.mjs';
+const sdk = startTelemetry('order-service');
+const config = loadConfig();
+const db = openDatabase(config.dbPath);
+let publisher;
+const app = createOrderApp({ db, config, docs: true, brokerHealth: () => publisher?.isConnected() || false });
+publisher = startPublisher(db, config);
+serve(app, Number(process.env.PORT || 3002), 'order-service', async () => { await publisher.stop(); db.close(); }, sdk);
