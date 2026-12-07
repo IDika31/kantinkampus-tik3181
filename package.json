@@ -15,7 +15,7 @@
     "test": "node --test --test-concurrency=1 services/*/test/*.test.mjs",
     "test:integration": "node tools/integration.mjs",
     "contracts": "node tools/export-openapi.mjs",
-    "docs:build": "python tools/build-slides.py",
+    "docs:build": "node tools/build-slides.mjs",
     "demo:credentials": "node tools/credentials.mjs"
   },
   "dependencies": {

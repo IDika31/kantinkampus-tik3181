@@ -1,0 +1,184 @@
+openapi: 3.0.3
+info:
+  title: KantinKampus - notification-service
+  version: 1.0.0
+  description: "TIK3181. Harga dalam rupiah (integer). Semua error: RFC 9457.
+    Setiap respons membawa X-Correlation-ID."
+servers:
+  - url: http://localhost:3003
+paths:
+  /health:
+    get:
+      summary: Liveness database dan status dependensi
+      operationId: health
+      responses:
+        "200":
+          description: Berhasil
+          headers:
+            X-Correlation-ID:
+              schema: &a1
+                type: string
+              description: ID yang diteruskan antar-service
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  service: *a1
+                  status:
+                    type: string
+                    enum:
+                      - ok
+                      - degraded
+                  dependencies:
+                    type: object
+                    additionalProperties:
+                      type: boolean
+        "500": &a2
+          description: RFC 9457 Problem Details
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/v1/notifications:
+    get:
+      operationId: listNotifications
+      security:
+        - bearerAuth: []
+      summary: Notifikasi hasil event (user hanya miliknya)
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          description: Berhasil
+          headers:
+            X-Correlation-ID:
+              schema: *a1
+              description: ID yang diteruskan antar-service
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Notification"
+        "401": *a2
+        "422": *a2
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    serviceToken:
+      type: apiKey
+      in: header
+      name: X-Service-Token
+  schemas:
+    Problem:
+      type: object
+      required:
+        - type
+        - title
+        - status
+        - detail
+        - instance
+        - code
+        - correlation_id
+      properties:
+        type:
+          type: string
+          format: uri
+        title: *a1
+        status: &a3
+          type: integer
+        detail: *a1
+        instance: *a1
+        code: *a1
+        correlation_id: *a1
+    Menu:
+      type: object
+      required:
+        - id
+        - name
+        - price
+        - available
+      properties:
+        id: *a1
+        name: *a1
+        price:
+          type: integer
+          minimum: 0
+        available:
+          type: boolean
+    Order:
+      type: object
+      required:
+        - id
+        - username
+        - menu_id
+        - menu_name
+        - quantity
+        - unit_price
+        - total
+        - note
+        - status
+        - validation_source
+        - degraded
+        - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        username: *a1
+        menu_id: *a1
+        menu_name: *a1
+        quantity: *a3
+        unit_price: *a3
+        total: *a3
+        note: *a1
+        status:
+          type: string
+          enum:
+            - created
+            - preparing
+            - ready
+            - completed
+            - cancelled
+        validation_source:
+          type: string
+          enum:
+            - live
+            - cache
+        degraded:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+    Notification:
+      type: object
+      required:
+        - id
+        - event_id
+        - order_id
+        - username
+        - message
+        - created_at
+      properties:
+        id: *a1
+        event_id: *a1
+        order_id: *a1
+        username: *a1
+        message: *a1
+        created_at:
+          type: string
+          format: date-time

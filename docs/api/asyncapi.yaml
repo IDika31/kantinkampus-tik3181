@@ -1,0 +1,90 @@
+asyncapi: 3.0.0
+info:
+  title: KantinKampus Events
+  version: 1.0.0
+  description: Event dikirim lewat RabbitMQ topic exchange kantinkampus.events. Persistent message, publisher confirms, manual ack, konsumen idempoten, dead-letter queue notifications.dead.
+  contact:
+    name: Kelompok KantinKampus
+    url: https://github.com/IDika31/kantinkampus-tik3181
+  license:
+    name: MIT
+    url: https://opensource.org/license/mit
+servers:
+  rabbitmq:
+    host: localhost:5672
+    protocol: amqp
+    description: Credential berasal dari volume runtime-secrets, bukan kontrak.
+channels:
+  orderCreated:
+    address: order.created
+    description: Routing key di exchange kantinkampus.events, terikat ke queue durable notifications.order-created.
+    servers:
+      - $ref: '#/servers/rabbitmq'
+    messages:
+      orderCreated:
+        $ref: '#/components/messages/OrderCreated'
+operations:
+  publishOrderCreated:
+    action: send
+    summary: order-service menerbitkan dari transactional outbox
+    channel:
+      $ref: '#/channels/orderCreated'
+    messages:
+      - $ref: '#/channels/orderCreated/messages/orderCreated'
+  consumeOrderCreated:
+    action: receive
+    summary: notification-service menyimpan notifikasi dan ID event atomik sebelum ack
+    channel:
+      $ref: '#/channels/orderCreated'
+    messages:
+      - $ref: '#/channels/orderCreated/messages/orderCreated'
+components:
+  messages:
+    OrderCreated:
+      name: OrderCreated
+      title: Pesanan dibuat
+      contentType: application/json
+      correlationId:
+        location: $message.payload#/correlation_id
+      payload:
+        type: object
+        required: [id, type, version, occurred_at, correlation_id, trace_headers, data]
+        properties:
+          id:
+            type: string
+            format: uuid
+          type:
+            type: string
+            const: order.created
+          version:
+            type: integer
+            const: 1
+          occurred_at:
+            type: string
+            format: date-time
+          correlation_id:
+            type: string
+            minLength: 1
+            maxLength: 64
+          trace_headers:
+            type: object
+            additionalProperties:
+              type: string
+            description: W3C traceparent dan tracestate saat tersedia.
+          data:
+            type: object
+            required: [order_id, username, menu_name, quantity, total]
+            properties:
+              order_id:
+                type: string
+                format: uuid
+              username:
+                type: string
+              menu_name:
+                type: string
+              quantity:
+                type: integer
+                minimum: 1
+              total:
+                type: integer
+                minimum: 0

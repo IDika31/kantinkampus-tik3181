@@ -1,0 +1,436 @@
+openapi: 3.0.3
+info:
+  title: KantinKampus - order-service
+  version: 1.0.0
+  description: "TIK3181. Harga dalam rupiah (integer). Semua error: RFC 9457.
+    Setiap respons membawa X-Correlation-ID."
+servers:
+  - url: http://localhost:3002
+paths:
+  /health:
+    get:
+      summary: Liveness database dan status dependensi
+      operationId: health
+      responses:
+        "200":
+          description: Berhasil
+          headers:
+            X-Correlation-ID:
+              schema: &a1
+                type: string
+              description: ID yang diteruskan antar-service
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  service: *a1
+                  status:
+                    type: string
+                    enum:
+                      - ok
+                      - degraded
+                  dependencies:
+                    type: object
+                    additionalProperties:
+                      type: boolean
+        "500": &a2
+          description: RFC 9457 Problem Details
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/v1/auth/login:
+    post:
+      operationId: login
+      summary: Login dengan akun demo dari runtime secret
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+                - username
+                - password
+              properties:
+                username:
+                  type: string
+                  minLength: 1
+                  maxLength: 64
+                password:
+                  type: string
+                  minLength: 1
+                  maxLength: 128
+                  format: password
+      responses:
+        "200":
+          description: Berhasil
+          headers:
+            X-Correlation-ID:
+              schema: *a1
+              description: ID yang diteruskan antar-service
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - access_token
+                  - token_type
+                  - expires_in
+                  - role
+                properties:
+                  access_token: *a1
+                  token_type:
+                    type: string
+                    enum:
+                      - Bearer
+                  expires_in: &a4
+                    type: integer
+                  role:
+                    type: string
+                    enum:
+                      - user
+                      - admin
+        "400": *a2
+        "401": *a2
+        "422": *a2
+        "429": *a2
+  /api/v1/auth/me:
+    get:
+      operationId: getProfile
+      security: &a3
+        - bearerAuth: []
+      summary: Profil token aktif
+      responses:
+        "200":
+          description: Berhasil
+          headers:
+            X-Correlation-ID:
+              schema: *a1
+              description: ID yang diteruskan antar-service
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  username: *a1
+                  role: *a1
+        "401": *a2
+  /api/v1/orders:
+    post:
+      operationId: createOrder
+      security: *a3
+      summary: Buat pesanan, validasi REST ke menu-service, simpan event ke outbox
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema:
+            type: string
+            pattern: ^[a-zA-Z0-9._:-]{1,128}$
+        - name: X-Correlation-ID
+          in: header
+          required: false
+          schema:
+            type: string
+            pattern: ^[a-zA-Z0-9._-]{1,64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+                - menu_id
+                - quantity
+              properties:
+                menu_id:
+                  type: string
+                  pattern: ^[a-z0-9-]{1,64}$
+                quantity:
+                  type: integer
+                  minimum: 1
+                  maximum: 20
+                note:
+                  type: string
+                  maxLength: 140
+                  default: ""
+      responses:
+        "200":
+          description: Replay Idempotency-Key
+          headers:
+            X-Correlation-ID:
+              schema: *a1
+              description: ID yang diteruskan antar-service
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "201":
+          description: Pesanan dan outbox tersimpan atomik; pengiriman event asinkron
+          headers:
+            X-Correlation-ID:
+              schema: *a1
+              description: ID yang diteruskan antar-service
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "400": *a2
+        "401": *a2
+        "404": *a2
+        "409": *a2
+        "422": *a2
+        "503": *a2
+    get:
+      operationId: listOrders
+      security: *a3
+      summary: Daftar pesanan (user hanya miliknya, admin semua)
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100000
+            default: 1
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: status
+          in: query
+          required: false
+          schema: &a6
+            type: string
+            enum:
+              - created
+              - preparing
+              - ready
+              - completed
+              - cancelled
+      responses:
+        "200":
+          description: Berhasil
+          headers:
+            X-Correlation-ID:
+              schema: *a1
+              description: ID yang diteruskan antar-service
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Order"
+                  page: *a4
+                  limit: *a4
+                  total: *a4
+        "401": *a2
+        "422": *a2
+  /api/v1/orders/{id}:
+    get:
+      operationId: getOrder
+      security: *a3
+      summary: Detail pesanan dengan pemeriksaan pemilik
+      parameters:
+        - &a5
+          name: id
+          in: path
+          required: true
+          schema: *a1
+      responses:
+        "200":
+          description: Berhasil
+          headers:
+            X-Correlation-ID:
+              schema: *a1
+              description: ID yang diteruskan antar-service
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "401": *a2
+        "403": *a2
+        "404": *a2
+  /api/v1/orders/{id}/status:
+    patch:
+      operationId: updateOrderStatus
+      security: *a3
+      summary: Admin mengubah status; user hanya membatalkan created miliknya
+      parameters:
+        - *a5
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+                - status
+              properties:
+                status:
+                  type: string
+                  enum:
+                    - preparing
+                    - ready
+                    - completed
+                    - cancelled
+      responses:
+        "200":
+          description: Berhasil
+          headers:
+            X-Correlation-ID:
+              schema: *a1
+              description: ID yang diteruskan antar-service
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "401": *a2
+        "403": *a2
+        "404": *a2
+        "409": *a2
+        "422": *a2
+  /api/v1/resilience:
+    get:
+      operationId: getResilience
+      security: *a3
+      summary: Status breaker dan outbox (admin)
+      responses:
+        "200":
+          description: Berhasil
+          headers:
+            X-Correlation-ID:
+              schema: *a1
+              description: ID yang diteruskan antar-service
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  breaker_state:
+                    type: string
+                    enum:
+                      - closed
+                      - open
+                      - half-open
+                  failure_count: *a4
+                  cache_ttl_ms: *a4
+                  pending_events: *a4
+                  broker_connected:
+                    type: boolean
+        "401": *a2
+        "403": *a2
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    serviceToken:
+      type: apiKey
+      in: header
+      name: X-Service-Token
+  schemas:
+    Problem:
+      type: object
+      required:
+        - type
+        - title
+        - status
+        - detail
+        - instance
+        - code
+        - correlation_id
+      properties:
+        type:
+          type: string
+          format: uri
+        title: *a1
+        status: *a4
+        detail: *a1
+        instance: *a1
+        code: *a1
+        correlation_id: *a1
+    Menu:
+      type: object
+      required:
+        - id
+        - name
+        - price
+        - available
+      properties:
+        id: *a1
+        name: *a1
+        price:
+          type: integer
+          minimum: 0
+        available:
+          type: boolean
+    Order:
+      type: object
+      required:
+        - id
+        - username
+        - menu_id
+        - menu_name
+        - quantity
+        - unit_price
+        - total
+        - note
+        - status
+        - validation_source
+        - degraded
+        - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        username: *a1
+        menu_id: *a1
+        menu_name: *a1
+        quantity: *a4
+        unit_price: *a4
+        total: *a4
+        note: *a1
+        status: *a6
+        validation_source:
+          type: string
+          enum:
+            - live
+            - cache
+        degraded:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+    Notification:
+      type: object
+      required:
+        - id
+        - event_id
+        - order_id
+        - username
+        - message
+        - created_at
+      properties:
+        id: *a1
+        event_id: *a1
+        order_id: *a1
+        username: *a1
+        message: *a1
+        created_at:
+          type: string
+          format: date-time
