@@ -1,10 +1,10 @@
-# KantinKampus ? Tugas Akhir TIK3181
+# KantinKampus - Tugas Akhir TIK3181
 
 [![CI](https://github.com/IDika31/kantinkampus-tik3181/actions/workflows/ci.yml/badge.svg)](https://github.com/IDika31/kantinkampus-tik3181/actions/workflows/ci.yml)
 
 Aplikasi pemesanan makanan kantin dengan **tiga service Node.js 24 / Express 5**, tiga database SQLite terpisah, REST, event RabbitMQ, dan tracing OpenTelemetry ke Jaeger.
 
-**Nomor kelompok: belum ditentukan.** Isi setelah mendapat nomor resmi. Pembagian tanggung jawab berikut merupakan rencana kerja dan presentasi; kontribusi aktual diperiksa melalui commit dan pull request masing-masing anggota.
+**Kelompok: Andika-Ezra-Fadhlan.** Kontribusi aktual diperiksa melalui commit dan pull request masing-masing anggota.
 
 | Anggota | NIM | Tanggung jawab |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Aplikasi pemesanan makanan kantin dengan **tiga service Node.js 24 / Express 5**
 | EZRA MIGHTY LUMENTUT | 240211060032 | Keamanan, otorisasi, pengujian dan QA |
 | FADHLAN ADREVY SYAWAL | 240211060034 | DevOps, observabilitas, dokumentasi dan evaluasi |
 
-Tema yang dipilih: **KantinKampus** (pilihan 1 PDF). Ketersediaan tema di kelas masih perlu dikonfirmasi karena maksimal dua kelompok memakai satu tema.
+Tema: **KantinKampus**, pilihan 1 pada PDF TIK3181.
 
 ```mermaid
 flowchart LR
@@ -30,7 +30,7 @@ flowchart LR
     C -. OTLP .-> J
 ```
 
-## Menjalankan ? 5 langkah
+## Menjalankan - 5 langkah
 
 Prasyarat aplikasi: Git dan Docker Engine/Compose aktif (Linux container). Node.js 24.12+ dibutuhkan untuk menjalankan test di host. Windows memerlukan WSL 2 dan Virtual Machine Platform yang aktif setelah restart.
 
@@ -56,7 +56,7 @@ Prasyarat aplikasi: Git dan Docker Engine/Compose aktif (Linux container). Node.
 | notification-service | `GET /api/v1/notifications` | JWT; user hanya notifikasi sendiri |
 | Semua service | `GET /health`, `GET /docs`, `GET /openapi.json` | Publik |
 
-Harga dalam rupiah integer. Status: `created ? preparing ? ready ? completed`; `created/preparing ? cancelled`. Create menerima `Idempotency-Key`. Semua error API memakai Problem Details RFC 9457.
+Harga dalam rupiah integer. Status: `created -> preparing -> ready -> completed`; `created/preparing -> cancelled`. Create menerima `Idempotency-Key`. Semua error API memakai Problem Details RFC 9457.
 
 ## Ketahanan dan batas lingkup
 
@@ -78,9 +78,11 @@ Order dan event outbox disimpan atomik. Publisher mengulang pengiriman ketika br
 - [Bukti pengujian dan observabilitas](docs/bukti/README.md)
 - [Skenario demo 10 menit](docs/demo.md), [slide PDF](docs/slide.pdf), [video cadangan](docs/bukti/demo-cadangan.mp4)
 - [Catatan penggunaan AI](docs/penggunaan-ai.md)
-- [Panduan kontribusi](CONTRIBUTING.md), [prompt Ezra](docs/kontribusi/PROMPT-EZRA.md), [prompt Fadhlan](docs/kontribusi/PROMPT-FADHLAN.md)
+- [Panduan kontribusi](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 
-## Sebelum pengumpulan
+## Berkas presentasi dan status validasi
 
-Lengkapi nomor kelompok, konfirmasi tema, lakukan quickstart dari laptop anggota lain dan catat hasil sebenarnya, serta pastikan setiap anggota dapat menjelaskan kode dan memiliki kontribusi aktual melalui review/perubahan sendiri. Nama slide untuk Classroom: `ProjectABS2026-KelompokBelumDitentukan-KantinKampus.pdf`; ganti bagian nomor setelah resmi ditetapkan. Repository publik dapat diakses dosen tanpa undangan.
+File presentasi: [ProjectABS2026-KelompokAndikaEzraFadhlan-KantinKampus.pdf](ProjectABS2026-KelompokAndikaEzraFadhlan-KantinKampus.pdf). File yang sama tersedia di [docs/slide.pdf](docs/slide.pdf). Repository publik dapat diakses dosen tanpa undangan.
+
+Status pengujian beserta lingkungan dan bukti tercatat di [laporan validasi](docs/bukti/validasi.md). Validasi quickstart oleh anggota pada laptop lain dicatat terpisah setelah pelaksanaannya; hasil runner atau test otomatis tidak diklaim sebagai kegiatan anggota.

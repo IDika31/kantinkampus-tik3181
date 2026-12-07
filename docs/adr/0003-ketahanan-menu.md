@@ -1,4 +1,4 @@
-# ADR 0003 ? Timeout, retry, breaker, dan cache berumur terbatas
+# ADR 0003 - Timeout, retry, breaker, dan cache berumur terbatas
 
 - Status: diterima
 - Konteks: mematikan Service A tidak boleh membuat Service B ikut gagal. Request harus dibatasi waktu dan pemulihan dapat didemokan.

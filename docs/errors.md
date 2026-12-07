@@ -1,4 +1,4 @@
-# Katalog error ? RFC 9457
+# Katalog error - RFC 9457
 
 Semua error API memakai HTTP status yang sesuai, `Content-Type: application/problem+json`, header `X-Correlation-ID`, dan field `type`, `title`, `status`, `detail`, `instance`, `code`, `correlation_id`. `type` berupa URN stabil `urn:kantinkampus:problem:<kode-kebab-case>`; bukan URL halaman yang harus dibuka.
 

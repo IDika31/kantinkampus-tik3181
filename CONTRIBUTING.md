@@ -4,7 +4,7 @@ Gunakan akun GitHub dan identitas Git pribadi. Pembagian pekerjaan di README mer
 
 1. Clone repo atau fork bila belum memiliki izin push. Pemilik repo menambahkan collaborator setelah memperoleh username GitHub anggota yang benar.
 2. Periksa `git var GIT_AUTHOR_IDENT` dan `gh api user --jq .login`; pastikan sesuai pemilik sesi. Gunakan konfigurasi lokal repository bila komputer dipakai bersama.
-3. Buat branch kerja `review/security` (Ezra) atau `review/deployment-docs` (Fadhlan). Baca prompt masing-masing di docs/kontribusi/.
+3. Buat branch kerja `review/security` (Ezra) atau `review/deployment-docs` (Fadhlan). Prompt kerja pribadi dibagikan terpisah di luar repository.
 4. Lakukan review/perubahan nyata, jalankan test yang relevan, catat temuan dan keterbatasan secara akurat.
 5. Periksa `git diff`, stage file yang memang dikerjakan, lalu commit dengan ringkasan perubahan. Hindari commit kosong atau perubahan kosmetik untuk menambah jumlah commit.
 6. Push branch dan buka PR. Cantumkan masalah, perubahan, bukti pengujian, serta batasan. Anggota lain melakukan review sebelum merge.

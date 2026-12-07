@@ -1,0 +1,31 @@
+Executed: 2026-12-07T12:34:56.541Z
+Node: v24.15.0 / win32
+✔ menu list and detail expose seed data; unknown menu is RFC 9457 (175.2225ms)
+✔ menu mutations require token and admin; invalid data rejected (138.0033ms)
+✔ internal REST requires service credential and propagates correlation ID (28.3536ms)
+✔ duplicate event persists exactly one notification (16.0675ms)
+✔ invalid event does not modify consumer database (6.6733ms)
+✔ consumer transaction rolls back deduplication when notification fails (5.1386ms)
+✔ notifications are token protected and scoped to owner (167.7813ms)
+✔ login issues valid user/admin tokens; wrong password is uniform 401 (612.0777ms)
+✔ missing, expired and forged JWTs are rejected (210.4785ms)
+✔ order and outbox committed together; read list/detail and pagination work (251.6472ms)
+✔ database failure rolls back order and outbox atomically (219.1437ms)
+✔ idempotent retry creates one order/event; changed body returns conflict (274.8663ms)
+✔ status transitions enforce role and ownership (337.4037ms)
+✔ user may cancel only their own created order (219.4938ms)
+✔ validation, malformed JSON and unknown routes are Problem Details (325.6151ms)
+✔ login throttles repeated failed authentication (1374.1844ms)
+✔ real B -> A HTTP validates a menu with service token (1105.8515ms)
+✔ retry, cached fallback, open/half-open breaker and recovery (32.9151ms)
+✔ no cache or expired cache produces fast, explicit 503 (37.7252ms)
+✔ business 404 is not retried and never uses cached stale menu (6.6152ms)
+✔ real hanging HTTP request is aborted within timeout and retried (142.828ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18077.0469

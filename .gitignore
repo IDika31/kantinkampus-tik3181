@@ -13,3 +13,8 @@ playwright-report/
 assignment.pdf
 *.log
 docs/bukti/raw/
+
+# Dokumen pribadi dan keluaran antara, bukan luaran tugas
+docs/kontribusi/
+docs/slides.html
+ProjectABS2026-KelompokBelumDitentukan-KantinKampus.pdf

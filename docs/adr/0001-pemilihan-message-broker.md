@@ -1,4 +1,4 @@
-# ADR 0001 ? RabbitMQ dan transactional outbox
+# ADR 0001 - RabbitMQ dan transactional outbox
 
 - Status: diterima
 - Konteks: PDF mewajibkan broker untuk event B ke C. Order harus tetap tersimpan ketika broker bermasalah, dan replay tidak boleh menggandakan notifikasi.

@@ -1,4 +1,4 @@
-# ADR 0002 ? JWT dan otorisasi user/admin
+# ADR 0002 - JWT dan otorisasi user/admin
 
 - Status: diterima
 - Konteks: endpoint pengubah data wajib bertoken dan terdapat minimal dua peran. Secret tidak boleh ditulis di kode/repository.
