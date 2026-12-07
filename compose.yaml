@@ -1,0 +1,123 @@
+name: kantinkampus
+x-app: &app
+  restart: unless-stopped
+  init: true
+  environment: &app-env
+    SECRETS_FILE: /run/kantin/secrets.json
+    DB_PATH: /data/app.sqlite
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+  depends_on:
+    init-secrets:
+      condition: service_completed_successfully
+  networks: [kantin]
+  healthcheck:
+    test: [CMD, node, -e, "fetch('http://127.0.0.1:'+process.env.PORT+'/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+    interval: 10s
+    timeout: 3s
+    start_period: 15s
+    retries: 6
+
+services:
+  init-secrets:
+    image: node:24-bookworm-slim
+    command: [node, /bootstrap/init-secrets.mjs]
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-}
+      SERVICE_TOKEN: ${SERVICE_TOKEN:-}
+      USER_PASSWORD: ${USER_PASSWORD:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      BROKER_PASSWORD: ${BROKER_PASSWORD:-}
+    volumes:
+      - ./tools/init-secrets.mjs:/bootstrap/init-secrets.mjs:ro
+      - runtime-secrets:/run/kantin
+    networks: [kantin]
+
+  rabbitmq:
+    image: rabbitmq:4.1-management
+    restart: unless-stopped
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: kantin
+    command: [/bin/sh, -ec, 'export RABBITMQ_DEFAULT_PASS="$$(cat /run/kantin/broker_password)"; exec docker-entrypoint.sh rabbitmq-server']
+    depends_on:
+      init-secrets:
+        condition: service_completed_successfully
+    volumes:
+      - runtime-secrets:/run/kantin:ro
+      - broker-data:/var/lib/rabbitmq
+    ports: ['127.0.0.1:5672:5672', '127.0.0.1:15672:15672']
+    networks: [kantin]
+    healthcheck:
+      test: [CMD, rabbitmq-diagnostics, -q, ping]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.64.0
+    restart: unless-stopped
+    environment:
+      COLLECTOR_OTLP_ENABLED: 'true'
+    ports: ['127.0.0.1:16686:16686', '127.0.0.1:4318:4318']
+    networks: [kantin]
+
+  menu-service:
+    <<: *app
+    build:
+      context: .
+      dockerfile: services/menu-service/Dockerfile
+    environment:
+      <<: *app-env
+      PORT: 3001
+    volumes: [menu-data:/data, runtime-secrets:/run/kantin:ro]
+    ports: ['127.0.0.1:3001:3001']
+
+  order-service:
+    <<: *app
+    build:
+      context: .
+      dockerfile: services/order-service/Dockerfile
+    environment:
+      <<: *app-env
+      PORT: 3002
+      MENU_URL: http://menu-service:3001
+      MENU_TIMEOUT_MS: ${MENU_TIMEOUT_MS:-700}
+      MENU_RETRY_COUNT: ${MENU_RETRY_COUNT:-2}
+      BREAKER_THRESHOLD: ${BREAKER_THRESHOLD:-2}
+      BREAKER_RESET_MS: ${BREAKER_RESET_MS:-5000}
+      MENU_CACHE_TTL_MS: ${MENU_CACHE_TTL_MS:-300000}
+    depends_on:
+      init-secrets:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+      menu-service:
+        condition: service_healthy
+    volumes: [order-data:/data, runtime-secrets:/run/kantin:ro]
+    ports: ['127.0.0.1:3002:3002']
+
+  notification-service:
+    <<: *app
+    build:
+      context: .
+      dockerfile: services/notification-service/Dockerfile
+    environment:
+      <<: *app-env
+      PORT: 3003
+    depends_on:
+      init-secrets:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+    volumes: [notification-data:/data, runtime-secrets:/run/kantin:ro]
+    ports: ['127.0.0.1:3003:3003']
+
+networks:
+  kantin:
+volumes:
+  runtime-secrets:
+  menu-data:
+  order-data:
+  notification-data:
+  broker-data:
