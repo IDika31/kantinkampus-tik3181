@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.db*
+.local/
+.venv/
+__pycache__/
+coverage/
+test-results/
+playwright-report/
+assignment.pdf
+*.log
+docs/bukti/raw/
