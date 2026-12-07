@@ -1,0 +1,13 @@
+import { startTelemetry } from '../../../shared/telemetry.mjs';
+import { loadConfig } from '../../../shared/config.mjs';
+import { openDatabase } from '../../../shared/database.mjs';
+import { serve } from '../../../shared/server.mjs';
+import { createNotificationApp } from './app.mjs';
+import { startConsumer } from './consumer.mjs';
+const sdk = startTelemetry('notification-service');
+const config = loadConfig();
+const db = openDatabase(config.dbPath);
+let consumer;
+const app = createNotificationApp({ db, config, docs: true, brokerHealth: () => consumer?.isConnected() || false });
+consumer = startConsumer(db, config);
+serve(app, Number(process.env.PORT || 3003), 'notification-service', async () => { await consumer.stop(); db.close(); }, sdk);
