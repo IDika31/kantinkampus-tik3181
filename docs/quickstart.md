@@ -4,7 +4,7 @@
 
 Git, Docker Engine Linux, Docker Compose v2+, koneksi internet untuk unduhan pertama, serta port 3001/3002/3003/5672/15672/16686/4318 yang tersedia. Node.js 24.12+ diperlukan untuk test host; SQLite menggunakan modul bawaan `node:sqlite`.
 
-Di Windows, aktifkan Virtual Machine Platform dan WSL 2, restart jika diminta, lalu pastikan `docker version` menampilkan bagian Server. Pesan virtualization support not detected harus diselesaikan sebelum Compose dapat berjalan. Jangan memakai `wsl --unregister docker-desktop` sebagai langkah rutin karena dapat menghapus data Docker.
+Di Windows, aktifkan Virtual Machine Platform dan WSL 2, restart jika diminta, lalu jalankan aplikasi Docker Desktop sebelum menjalankan Compose dan pastikan `docker version` menampilkan bagian Client maupun Server. Pesan virtualization support not detected harus diselesaikan sebelum Compose dapat berjalan. Jangan memakai `wsl --unregister docker-desktop` sebagai langkah rutin karena dapat menghapus data Docker.
 
 ## Menyalakan dari clone baru
 
@@ -66,4 +66,4 @@ Header `X-Correlation-ID` diteruskan pada REST dan envelope event. `traceparent`
 - `.env` opsional bisa dibuat dari `.env.example` untuk mengatur nilai sebelum bootstrap pertama. Secret acak yang sudah dibuat dipertahankan. Rotasi akun memerlukan prosedur migrasi; mengganti `.env` saja tidak mengubah password pengguna lama.
 - Menghapus volume (`down -v`) menghapus semua database, broker, dan credential. Lakukan hanya jika sengaja ingin reset data demo.
 
-Uji quickstart pada laptop anggota lain harus dicatat oleh penguji di laporan QA dengan tanggal, versi alat, langkah, hasil, dan hambatan sebenarnya.
+Uji quickstart pada laptop anggota lain harus dicatat oleh penguji di laporan QA dengan tanggal, versi alat, langkah, hasil, dan hambatan sebenarnya. Lihat contoh laporan uji aktual di [laporan quickstart Fadhlan](bukti/quickstart-fadhlan.md).

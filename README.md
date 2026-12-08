@@ -4,7 +4,7 @@
 
 Aplikasi pemesanan makanan kantin dengan **tiga service Node.js 24 / Express 5**, tiga database SQLite terpisah, REST, event RabbitMQ, dan tracing OpenTelemetry ke Jaeger.
 
-**Kelompok: Andika-Ezra-Fadhlan.** Kontribusi aktual diperiksa melalui commit dan pull request masing-masing anggota.
+**Kelompok: Andika-Ezra-Fadhlan (nomor kelompok resmi: belum ditentukan).** Kontribusi aktual diperiksa melalui commit dan pull request masing-masing anggota.
 
 | Anggota | NIM | Tanggung jawab |
 | --- | --- | --- |
@@ -76,13 +76,14 @@ Order dan event outbox disimpan atomik. Publisher mengulang pengiriman ketika br
 - [ADR 0003: cache dan circuit breaker](docs/adr/0003-ketahanan-menu.md)
 - [Evaluasi ISO/IEC 25010](docs/evaluasi.md)
 - [Bukti pengujian dan observabilitas](docs/bukti/README.md)
-- [Skenario demo 10 menit](docs/demo.md), [slide PDF](docs/slide.pdf), [video cadangan](docs/bukti/demo-cadangan.mp4)
+- [Skenario demo 10 menit](docs/demo.md), [slide PDF](docs/slide.pdf), [daftar bukti & observabilitas](docs/bukti/README.md) (video cadangan dibuat dengan `node tools/record-demo.mjs` ketika `ffmpeg` tersedia)
+- [Laporan uji quickstart Fadhlan](docs/bukti/quickstart-fadhlan.md)
 - [Catatan penggunaan AI](docs/penggunaan-ai.md)
 - [Panduan kontribusi](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 
 ## Berkas presentasi dan status validasi
 
-File presentasi: [ProjectABS2026-KelompokAndikaEzraFadhlan-KantinKampus.pdf](ProjectABS2026-KelompokAndikaEzraFadhlan-KantinKampus.pdf). File yang sama tersedia di [docs/slide.pdf](docs/slide.pdf). Repository publik dapat diakses dosen tanpa undangan.
+File presentasi: [ProjectABS2026-KelompokAndikaEzraFadhlan-KantinKampus.pdf](ProjectABS2026-KelompokAndikaEzraFadhlan-KantinKampus.pdf) (ganti bagian nama kelompok setelah nomor kelompok resmi ditentukan). File yang sama tersedia di [docs/slide.pdf](docs/slide.pdf). Repository publik dapat diakses dosen tanpa undangan.
 
-Status pengujian beserta lingkungan dan bukti tercatat di [laporan validasi](docs/bukti/validasi.md). Validasi quickstart oleh anggota pada laptop lain dicatat terpisah setelah pelaksanaannya; hasil runner atau test otomatis tidak diklaim sebagai kegiatan anggota.
+Status pengujian beserta lingkungan dan bukti aktual tercatat di [laporan validasi](docs/bukti/validasi.md) dan [laporan quickstart Fadhlan](docs/bukti/quickstart-fadhlan.md). Hasil runner CI dan pengujian lokal dicatat terpisah beserta kendala masing-masing.
