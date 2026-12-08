@@ -1,0 +1,256 @@
+{
+  "executed_at": "2026-12-08T05:40:34.065Z",
+  "environment": "win32 / Docker Compose",
+  "checks": [
+    {
+      "name": "three independent services healthy",
+      "passed": true,
+      "duration_ms": 67
+    },
+    {
+      "name": "user and admin authenticate",
+      "passed": true,
+      "duration_ms": 420
+    },
+    {
+      "name": "public menu returns seeded catalog",
+      "passed": true,
+      "duration_ms": 5
+    },
+    {
+      "name": "missing token gives RFC 9457 HTTP 401",
+      "passed": true,
+      "duration_ms": 6
+    },
+    {
+      "name": "user cannot update menu: HTTP 403",
+      "passed": true,
+      "duration_ms": 16
+    },
+    {
+      "name": "order performs real REST B to A and persists outbox",
+      "passed": true,
+      "duration_ms": 31
+    },
+    {
+      "name": "idempotency replay returns same order",
+      "passed": true,
+      "duration_ms": 5
+    },
+    {
+      "name": "list detail and status update work",
+      "passed": true,
+      "duration_ms": 16
+    },
+    {
+      "name": "RabbitMQ event produces notification in service C",
+      "passed": true,
+      "duration_ms": 426
+    },
+    {
+      "name": "duplicate event is acknowledged without duplicate notification",
+      "passed": true,
+      "duration_ms": 1432
+    },
+    {
+      "name": "menu outage uses fresh cache and opens circuit breaker",
+      "passed": true,
+      "duration_ms": 5411
+    },
+    {
+      "name": "menu service recovery closes breaker automatically",
+      "passed": true,
+      "duration_ms": 6522
+    },
+    {
+      "name": "broker outage retains event; restart drains outbox",
+      "passed": true,
+      "duration_ms": 9643
+    },
+    {
+      "name": "Jaeger stores one trace across B A and C",
+      "passed": true,
+      "duration_ms": 27
+    }
+  ],
+  "samples": {
+    "unauthorized": {
+      "status": 401,
+      "headers": {
+        "connection": "keep-alive",
+        "content-length": "229",
+        "content-type": "application/problem+json; charset=utf-8",
+        "date": "Tue, 08 Dec 2026 05:40:34 GMT",
+        "etag": "W/\"e5-sYgufhaDjAZDRZbyK8H0Cj7U32w\"",
+        "keep-alive": "timeout=5",
+        "www-authenticate": "Bearer",
+        "x-content-type-options": "nosniff",
+        "x-correlation-id": "dadfa89d-0a05-4c90-afdf-078828e8b8e6"
+      },
+      "body": {
+        "type": "urn:kantinkampus:problem:token-required",
+        "title": "Unauthorized",
+        "status": 401,
+        "detail": "Token Bearer diperlukan",
+        "instance": "/api/v1/orders",
+        "code": "TOKEN_REQUIRED",
+        "correlation_id": "dadfa89d-0a05-4c90-afdf-078828e8b8e6"
+      }
+    },
+    "forbidden": {
+      "status": 403,
+      "headers": {
+        "connection": "keep-alive",
+        "content-length": "234",
+        "content-type": "application/problem+json; charset=utf-8",
+        "date": "Tue, 08 Dec 2026 05:40:34 GMT",
+        "etag": "W/\"ea-MSjqeebIOgt6/gHdoXDkwCuu0gc\"",
+        "keep-alive": "timeout=5",
+        "x-content-type-options": "nosniff",
+        "x-correlation-id": "41713b3a-1846-47d7-8c45-2cefedba64f1"
+      },
+      "body": {
+        "type": "urn:kantinkampus:problem:role-forbidden",
+        "title": "Forbidden",
+        "status": 403,
+        "detail": "Peran admin diperlukan",
+        "instance": "/api/v1/menus/nasi-ayam",
+        "code": "ROLE_FORBIDDEN",
+        "correlation_id": "41713b3a-1846-47d7-8c45-2cefedba64f1"
+      }
+    },
+    "created": {
+      "status": 201,
+      "headers": {
+        "connection": "keep-alive",
+        "content-length": "280",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 08 Dec 2026 05:40:34 GMT",
+        "etag": "W/\"118-0qbUkoUHoDy3C5ci3gEkSD1SfJ0\"",
+        "keep-alive": "timeout=5",
+        "location": "/api/v1/orders/0f673e93-e7a9-460b-a5de-d3b0082ee052",
+        "x-content-type-options": "nosniff",
+        "x-correlation-id": "integration-1796708434585"
+      },
+      "body": {
+        "id": "0f673e93-e7a9-460b-a5de-d3b0082ee052",
+        "username": "mahasiswa",
+        "menu_id": "nasi-ayam",
+        "menu_name": "Nasi Ayam Kampus",
+        "quantity": 2,
+        "unit_price": 18000,
+        "total": 36000,
+        "note": "",
+        "status": "created",
+        "validation_source": "live",
+        "degraded": false,
+        "created_at": "2026-12-08T05:40:34.614Z"
+      }
+    },
+    "notification": {
+      "id": "62f5c4b0-6a46-4af7-a2e4-7fd420368847",
+      "event_id": "0ec257f8-3c43-44db-8667-6fb6bdafee3c",
+      "order_id": "0f673e93-e7a9-460b-a5de-d3b0082ee052",
+      "username": "mahasiswa",
+      "message": "Pesanan Nasi Ayam Kampus (2) diterima. Total Rp36000.",
+      "created_at": "2026-12-08T05:40:34.741Z"
+    },
+    "dead_letter_count": 1,
+    "fallback": {
+      "status": 201,
+      "headers": {
+        "connection": "keep-alive",
+        "content-length": "280",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 08 Dec 2026 05:40:40 GMT",
+        "etag": "W/\"118-ZzHWScS0wKasH6lVDXRTFBUVVpM\"",
+        "keep-alive": "timeout=5",
+        "location": "/api/v1/orders/7e8c3464-f3ab-4167-aa20-32134d9d96bd",
+        "x-content-type-options": "nosniff",
+        "x-correlation-id": "0d8c4a91-dcab-400f-9847-3e337020efc4"
+      },
+      "body": {
+        "id": "7e8c3464-f3ab-4167-aa20-32134d9d96bd",
+        "username": "mahasiswa",
+        "menu_id": "nasi-ayam",
+        "menu_name": "Nasi Ayam Kampus",
+        "quantity": 2,
+        "unit_price": 18000,
+        "total": 36000,
+        "note": "",
+        "status": "created",
+        "validation_source": "cache",
+        "degraded": true,
+        "created_at": "2026-12-08T05:40:40.188Z"
+      }
+    },
+    "breaker": {
+      "breaker_state": "open",
+      "failure_count": 2,
+      "cache_ttl_ms": 300000,
+      "pending_events": 1,
+      "broker_connected": true
+    },
+    "cold_cache": {
+      "status": 503,
+      "headers": {
+        "connection": "keep-alive",
+        "content-length": "320",
+        "content-type": "application/problem+json; charset=utf-8",
+        "date": "Tue, 08 Dec 2026 05:40:40 GMT",
+        "etag": "W/\"140-8wfgmM1aD83CUbdIYrwES/gqrO0\"",
+        "keep-alive": "timeout=5",
+        "x-content-type-options": "nosniff",
+        "x-correlation-id": "0d5a520b-148a-4643-8abc-3944f1aa1767"
+      },
+      "body": {
+        "type": "urn:kantinkampus:problem:menu-service-unavailable",
+        "title": "Service Unavailable",
+        "status": 503,
+        "detail": "Menu service tidak tersedia dan cache segar belum ada. Coba lagi setelah layanan pulih.",
+        "instance": "/api/v1/orders",
+        "code": "MENU_SERVICE_UNAVAILABLE",
+        "correlation_id": "0d5a520b-148a-4643-8abc-3944f1aa1767"
+      }
+    },
+    "recovery": {
+      "status": 201,
+      "headers": {
+        "connection": "keep-alive",
+        "content-length": "280",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 08 Dec 2026 05:40:48 GMT",
+        "etag": "W/\"118-cUxc63PgMbDq8k2FGtS0DCGcse4\"",
+        "keep-alive": "timeout=5",
+        "location": "/api/v1/orders/302232eb-18bd-41df-bb1b-eabe77df2798",
+        "x-content-type-options": "nosniff",
+        "x-correlation-id": "e024d6c7-a800-476d-ad7b-0ccb71b558ba"
+      },
+      "body": {
+        "id": "302232eb-18bd-41df-bb1b-eabe77df2798",
+        "username": "mahasiswa",
+        "menu_id": "nasi-ayam",
+        "menu_name": "Nasi Ayam Kampus",
+        "quantity": 2,
+        "unit_price": 18000,
+        "total": 36000,
+        "note": "",
+        "status": "created",
+        "validation_source": "live",
+        "degraded": false,
+        "created_at": "2026-12-08T05:40:48.416Z"
+      }
+    },
+    "broker_outage": {
+      "breaker_state": "closed",
+      "failure_count": 0,
+      "cache_ttl_ms": 300000,
+      "pending_events": 1,
+      "broker_connected": false
+    }
+  },
+  "trace_id": "cb83d18ff4737c7807be9670e7c0ca28",
+  "correlation_id": "integration-1796708434585",
+  "passed": 14,
+  "failed": 0
+}

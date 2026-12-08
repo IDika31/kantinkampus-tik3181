@@ -1,0 +1,497 @@
+{
+  "traceID": "538f9bfbc9daacbf2ed38f694de53955",
+  "spans": [
+    {
+      "traceID": "538f9bfbc9daacbf2ed38f694de53955",
+      "spanID": "babbb57ce3e85e24",
+      "operationName": "GET /internal/menus/nasi-ayam",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "538f9bfbc9daacbf2ed38f694de53955",
+          "spanID": "ad7cd19ce7b3d60e"
+        }
+      ],
+      "startTime": 1796709469554000,
+      "duration": 2013,
+      "tags": [
+        {
+          "key": "correlation.id",
+          "type": "string",
+          "value": "fadhlan-obs-1796709468433"
+        },
+        {
+          "key": "http.request.method",
+          "type": "string",
+          "value": "GET"
+        },
+        {
+          "key": "http.response.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "menu-service"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "server"
+        },
+        {
+          "key": "url.path",
+          "type": "string",
+          "value": "/internal/menus/nasi-ayam"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "538f9bfbc9daacbf2ed38f694de53955",
+      "spanID": "6bfe8720c5e307ed",
+      "operationName": "POST /api/v1/orders",
+      "references": [],
+      "startTime": 1796709469519000,
+      "duration": 56515,
+      "tags": [
+        {
+          "key": "correlation.id",
+          "type": "string",
+          "value": "fadhlan-obs-1796709468433"
+        },
+        {
+          "key": "http.request.method",
+          "type": "string",
+          "value": "POST"
+        },
+        {
+          "key": "http.response.status_code",
+          "type": "int64",
+          "value": 201
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "order-service"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "server"
+        },
+        {
+          "key": "url.path",
+          "type": "string",
+          "value": "/api/v1/orders"
+        }
+      ],
+      "logs": [],
+      "processID": "p2",
+      "warnings": null
+    },
+    {
+      "traceID": "538f9bfbc9daacbf2ed38f694de53955",
+      "spanID": "ad7cd19ce7b3d60e",
+      "operationName": "GET menu-service menu",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "538f9bfbc9daacbf2ed38f694de53955",
+          "spanID": "6bfe8720c5e307ed"
+        }
+      ],
+      "startTime": 1796709469525000,
+      "duration": 41140,
+      "tags": [
+        {
+          "key": "http.response.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        },
+        {
+          "key": "menu.id",
+          "type": "string",
+          "value": "nasi-ayam"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "order-service"
+        },
+        {
+          "key": "retry.attempt",
+          "type": "int64",
+          "value": 1
+        },
+        {
+          "key": "server.address",
+          "type": "string",
+          "value": "menu-service"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "client"
+        }
+      ],
+      "logs": [],
+      "processID": "p2",
+      "warnings": null
+    },
+    {
+      "traceID": "538f9bfbc9daacbf2ed38f694de53955",
+      "spanID": "9fb8b3aabd9fb18b",
+      "operationName": "publish order.created",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "538f9bfbc9daacbf2ed38f694de53955",
+          "spanID": "6bfe8720c5e307ed"
+        }
+      ],
+      "startTime": 1796709469580000,
+      "duration": 24177,
+      "tags": [
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "order-service"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "producer"
+        }
+      ],
+      "logs": [],
+      "processID": "p2",
+      "warnings": [
+        "clock skew adjustment disabled; not applying calculated delta of -44.830901ms"
+      ]
+    },
+    {
+      "traceID": "538f9bfbc9daacbf2ed38f694de53955",
+      "spanID": "e5f0f242fb243558",
+      "operationName": "consume order.created",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "538f9bfbc9daacbf2ed38f694de53955",
+          "spanID": "9fb8b3aabd9fb18b"
+        }
+      ],
+      "startTime": 1796709469611000,
+      "duration": 5100,
+      "tags": [
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "notification-service"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "consumer"
+        }
+      ],
+      "logs": [],
+      "processID": "p3",
+      "warnings": [
+        "clock skew adjustment disabled; not applying calculated delta of -21.461645ms"
+      ]
+    },
+    {
+      "traceID": "538f9bfbc9daacbf2ed38f694de53955",
+      "spanID": "cfa9a0692c220ca4",
+      "operationName": "consume order.created",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "538f9bfbc9daacbf2ed38f694de53955",
+          "spanID": "6bfe8720c5e307ed"
+        }
+      ],
+      "startTime": 1796709470069000,
+      "duration": 525,
+      "tags": [
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        },
+        {
+          "key": "otel.scope.name",
+          "type": "string",
+          "value": "notification-service"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "consumer"
+        }
+      ],
+      "logs": [],
+      "processID": "p3",
+      "warnings": [
+        "clock skew adjustment disabled; not applying calculated delta of -522.004682ms"
+      ]
+    }
+  ],
+  "processes": {
+    "p1": {
+      "serviceName": "menu-service",
+      "tags": [
+        {
+          "key": "host.arch",
+          "type": "string",
+          "value": "amd64"
+        },
+        {
+          "key": "host.name",
+          "type": "string",
+          "value": "11a2871dd192"
+        },
+        {
+          "key": "process.command",
+          "type": "string",
+          "value": "/app/services/menu-service/src/main.mjs"
+        },
+        {
+          "key": "process.command_args",
+          "type": "string",
+          "value": "[\"/usr/local/bin/node\",\"/app/services/menu-service/src/main.mjs\"]"
+        },
+        {
+          "key": "process.executable.name",
+          "type": "string",
+          "value": "node"
+        },
+        {
+          "key": "process.executable.path",
+          "type": "string",
+          "value": "/usr/local/bin/node"
+        },
+        {
+          "key": "process.owner",
+          "type": "string",
+          "value": "node"
+        },
+        {
+          "key": "process.pid",
+          "type": "int64",
+          "value": 7
+        },
+        {
+          "key": "process.runtime.description",
+          "type": "string",
+          "value": "Node.js"
+        },
+        {
+          "key": "process.runtime.name",
+          "type": "string",
+          "value": "nodejs"
+        },
+        {
+          "key": "process.runtime.version",
+          "type": "string",
+          "value": "24.23.0"
+        },
+        {
+          "key": "telemetry.sdk.language",
+          "type": "string",
+          "value": "nodejs"
+        },
+        {
+          "key": "telemetry.sdk.name",
+          "type": "string",
+          "value": "opentelemetry"
+        },
+        {
+          "key": "telemetry.sdk.version",
+          "type": "string",
+          "value": "2.2.0"
+        }
+      ]
+    },
+    "p2": {
+      "serviceName": "order-service",
+      "tags": [
+        {
+          "key": "host.arch",
+          "type": "string",
+          "value": "amd64"
+        },
+        {
+          "key": "host.name",
+          "type": "string",
+          "value": "cddec70b064a"
+        },
+        {
+          "key": "process.command",
+          "type": "string",
+          "value": "/app/services/order-service/src/main.mjs"
+        },
+        {
+          "key": "process.command_args",
+          "type": "string",
+          "value": "[\"/usr/local/bin/node\",\"/app/services/order-service/src/main.mjs\"]"
+        },
+        {
+          "key": "process.executable.name",
+          "type": "string",
+          "value": "node"
+        },
+        {
+          "key": "process.executable.path",
+          "type": "string",
+          "value": "/usr/local/bin/node"
+        },
+        {
+          "key": "process.owner",
+          "type": "string",
+          "value": "node"
+        },
+        {
+          "key": "process.pid",
+          "type": "int64",
+          "value": 7
+        },
+        {
+          "key": "process.runtime.description",
+          "type": "string",
+          "value": "Node.js"
+        },
+        {
+          "key": "process.runtime.name",
+          "type": "string",
+          "value": "nodejs"
+        },
+        {
+          "key": "process.runtime.version",
+          "type": "string",
+          "value": "24.23.0"
+        },
+        {
+          "key": "telemetry.sdk.language",
+          "type": "string",
+          "value": "nodejs"
+        },
+        {
+          "key": "telemetry.sdk.name",
+          "type": "string",
+          "value": "opentelemetry"
+        },
+        {
+          "key": "telemetry.sdk.version",
+          "type": "string",
+          "value": "2.2.0"
+        }
+      ]
+    },
+    "p3": {
+      "serviceName": "notification-service",
+      "tags": [
+        {
+          "key": "host.arch",
+          "type": "string",
+          "value": "amd64"
+        },
+        {
+          "key": "host.name",
+          "type": "string",
+          "value": "fca72ce9dfed"
+        },
+        {
+          "key": "process.command",
+          "type": "string",
+          "value": "/app/services/notification-service/src/main.mjs"
+        },
+        {
+          "key": "process.command_args",
+          "type": "string",
+          "value": "[\"/usr/local/bin/node\",\"/app/services/notification-service/src/main.mjs\"]"
+        },
+        {
+          "key": "process.executable.name",
+          "type": "string",
+          "value": "node"
+        },
+        {
+          "key": "process.executable.path",
+          "type": "string",
+          "value": "/usr/local/bin/node"
+        },
+        {
+          "key": "process.owner",
+          "type": "string",
+          "value": "node"
+        },
+        {
+          "key": "process.pid",
+          "type": "int64",
+          "value": 7
+        },
+        {
+          "key": "process.runtime.description",
+          "type": "string",
+          "value": "Node.js"
+        },
+        {
+          "key": "process.runtime.name",
+          "type": "string",
+          "value": "nodejs"
+        },
+        {
+          "key": "process.runtime.version",
+          "type": "string",
+          "value": "24.23.0"
+        },
+        {
+          "key": "telemetry.sdk.language",
+          "type": "string",
+          "value": "nodejs"
+        },
+        {
+          "key": "telemetry.sdk.name",
+          "type": "string",
+          "value": "opentelemetry"
+        },
+        {
+          "key": "telemetry.sdk.version",
+          "type": "string",
+          "value": "2.2.0"
+        }
+      ]
+    }
+  },
+  "warnings": null
+}

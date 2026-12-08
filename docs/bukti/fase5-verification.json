@@ -1,0 +1,145 @@
+{
+  "executed_at": "2026-12-08T05:57:48.433Z",
+  "environment": "win32 / Docker Compose",
+  "correlation_id": "fadhlan-obs-1796709468433",
+  "scenarios": [
+    {
+      "name": "persistence across compose down/up",
+      "expected": "Previous orders and notifications survive container recreate",
+      "actual": {
+        "persisted_orders": 5,
+        "persisted_notifications": 5
+      },
+      "passed": true,
+      "duration_ms": 58
+    },
+    {
+      "name": "docs, openapi, and jaeger endpoints",
+      "expected": "HTTP 200 on /health, /docs/, /openapi.json for 3 services and Jaeger :16686",
+      "actual": {
+        "menu": {
+          "health": 200,
+          "docs": 200,
+          "openapi": 200
+        },
+        "order": {
+          "health": 200,
+          "docs": 200,
+          "openapi": 200
+        },
+        "notification": {
+          "health": 200,
+          "docs": 200,
+          "openapi": 200
+        },
+        "jaeger": 200
+      },
+      "passed": true,
+      "duration_ms": 97
+    },
+    {
+      "name": "auth me + 401/403 Problem Details",
+      "expected": "401 without token, 403 on wrong role, RFC 9457 content-type",
+      "actual": {
+        "me_roles": [
+          "user",
+          "admin"
+        ],
+        "r401_code": "TOKEN_REQUIRED",
+        "r403_code": "ROLE_FORBIDDEN"
+      },
+      "passed": true,
+      "duration_ms": 101
+    },
+    {
+      "name": "create order live REST B->A + outbox + read + status update",
+      "expected": "201 live order, idempotent 200 replay, admin status -> preparing",
+      "actual": {
+        "order_id": "be5f4a84-0e32-4af2-9d03-822e78d89f22",
+        "validation_source": "live",
+        "total": 36000,
+        "replay_status": 200,
+        "updated_status": "preparing"
+      },
+      "passed": true,
+      "duration_ms": 85
+    },
+    {
+      "name": "RabbitMQ order.created -> notification-service",
+      "expected": "Notification created in service C for mainOrder",
+      "actual": {
+        "notification_id": "cd67edf9-8181-4b39-a873-adb53ca9dfa3",
+        "event_id": "bea58117-566a-4c2f-ba9d-5a031f916030",
+        "order_id": "be5f4a84-0e32-4af2-9d03-822e78d89f22"
+      },
+      "passed": true,
+      "duration_ms": 19
+    },
+    {
+      "name": "replay deduplication and invalid event DLQ",
+      "expected": "Duplicate event does not create 2nd notification; invalid JSON goes to notifications.dead",
+      "actual": {
+        "notifications_for_order": 1,
+        "dlq_before": 1,
+        "dlq_after": 2
+      },
+      "passed": true,
+      "duration_ms": 1946
+    },
+    {
+      "name": "menu-service outage -> retry/fallback/breaker/503 -> recovery",
+      "expected": "Cached menu succeeds degraded; breaker opens; uncached mie-goreng returns 503; recovers to live/closed",
+      "actual": {
+        "fallback_status": 201,
+        "fallback_source": "cache",
+        "breaker_opened": "open",
+        "cold_cache_status": 503,
+        "cold_cache_code": "MENU_SERVICE_UNAVAILABLE",
+        "recovered_source": "live",
+        "breaker_after": "closed"
+      },
+      "passed": true,
+      "duration_ms": 11681
+    },
+    {
+      "name": "broker outage -> degraded health & outbox -> recovery",
+      "expected": "Health reports degraded while broker stopped; order saved in outbox; drains on restart",
+      "actual": {
+        "order_health_down": {
+          "service": "order-service",
+          "status": "degraded",
+          "dependencies": {
+            "broker": false
+          }
+        },
+        "notif_health_down": {
+          "service": "notification-service",
+          "status": "degraded",
+          "dependencies": {
+            "broker": false
+          }
+        },
+        "pending_events_during_outage": 1,
+        "order_health_recovered": "ok"
+      },
+      "passed": true,
+      "duration_ms": 10996
+    },
+    {
+      "name": "Jaeger trace & correlated logs export (Fase 6)",
+      "expected": "Trace spans across order/menu/notification + logs with same correlation_id",
+      "actual": {
+        "trace_id": "538f9bfbc9daacbf2ed38f694de53955",
+        "span_count": 6,
+        "processes": [
+          "menu-service",
+          "order-service",
+          "notification-service"
+        ],
+        "log_lines": 5
+      },
+      "passed": true,
+      "duration_ms": 311
+    }
+  ]
+}
